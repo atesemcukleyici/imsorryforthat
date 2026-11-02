@@ -138,13 +138,13 @@ try:
     # degisiklik tarihine gore siraliyoruz
     all_files.sort(key=lambda f: f.stat().st_mtime, reverse=True)
 
-    # pdf ler icin 8 sayfa filtresi, diger formatlar direkt ekleniyor
+    # pdf ler icin 12 sayfa filtresi, diger formatlar direkt ekleniyor
     collected = []
     for f in all_files:
         if len(collected) >= 60:
             break
         if f.suffix.lower() == ".pdf":
-            if pdf_page_count(f) <= 8:
+            if pdf_page_count(f) <= 12:
                 collected.append(f)
         else:
             collected.append(f)
